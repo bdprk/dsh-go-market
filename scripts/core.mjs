@@ -291,11 +291,15 @@ export function makeIndex(rows) {
     if (usedLabels.has(id)) labels[id] = decl;
   }
   // File names sort `-` before `.`, which puts a hyphenated fork ahead of the
-  // package it is derived from. Sorting by package name keeps the shorter
-  // original name first while preserving the scoped/unscoped grouping.
-  const orderedRows = [...rows].sort((a, b) =>
-    a.entry.name < b.entry.name ? -1 : a.entry.name > b.entry.name ? 1 : 0,
-  );
+  // package it is derived from. Sort by name so the shorter original comes
+  // first, and keep scoped packages grouped ahead of digit- or letter-leading
+  // unscoped names.
+  const orderedRows = [...rows].sort((a, b) => {
+    const aScoped = a.entry.name.startsWith('@');
+    const bScoped = b.entry.name.startsWith('@');
+    if (aScoped !== bScoped) return aScoped ? -1 : 1;
+    return a.entry.name < b.entry.name ? -1 : a.entry.name > b.entry.name ? 1 : 0;
+  });
   const index = {
     format: 1,
     title: { zh: 'DSH Go 插件市场', en: 'DSH Go plugins' },

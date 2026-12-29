@@ -130,6 +130,7 @@ test('makeIndex orders originals before hyphenated variants and keeps scoped pac
     'dsh-go-workbuddy-zft',
     'dsh-go-whale-balance-pro',
     'zeta-plugin',
+    '0plugin',
     'dsh-go-workbuddy-optimize',
     '@scope/alpha',
     'dsh-go-whale-balance',
@@ -145,6 +146,7 @@ test('makeIndex orders originals before hyphenated variants and keeps scoped pac
     index.plugins.map((plugin) => plugin.name),
     [
       '@scope/alpha',
+      '0plugin',
       'dsh-go-whale-balance',
       'dsh-go-whale-balance-pro',
       'dsh-go-workbuddy',
