@@ -38,3 +38,5 @@ jobs:
           }
           EOF
           node scripts/check.mjs /tmp/billion-entry/billion-context.json
+      - name: Real billion-context build
+        run: node scripts/build.mjs /tmp/billion-entry
