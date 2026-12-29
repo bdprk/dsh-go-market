@@ -290,11 +290,17 @@ export function makeIndex(rows) {
   for (const [id, decl] of Object.entries(TAGS)) {
     if (usedLabels.has(id)) labels[id] = decl;
   }
+  // File names sort `-` before `.`, which puts a hyphenated fork ahead of the
+  // package it is derived from. Sorting by package name keeps the shorter
+  // original name first while preserving the scoped/unscoped grouping.
+  const orderedRows = [...rows].sort((a, b) =>
+    a.entry.name < b.entry.name ? -1 : a.entry.name > b.entry.name ? 1 : 0,
+  );
   const index = {
     format: 1,
     title: { zh: 'DSH Go 插件市场', en: 'DSH Go plugins' },
     metadata: { categories, ...(Object.keys(labels).length ? { labels } : {}) },
-    plugins: rows.map(({ entry, report }) => ({
+    plugins: orderedRows.map(({ entry, report }) => ({
       name: entry.name,
       title: entry.title,
       description: entry.summary,
