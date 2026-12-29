@@ -1,0 +1,40 @@
+name: Manual CI
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref to test
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Real billion-context check
+        run: |
+          mkdir -p /tmp/billion-entry
+          cat > /tmp/billion-entry/billion-context.json <<'EOF'
+          {
+            "name": "billion-context",
+            "version": "0.1.213",
+            "title": { "en": "Billion Context", "zh": "Billion Context" },
+            "summary": { "en": "Long-context context management plugin.", "zh": "长上下文管理插件。" },
+            "category": "memory",
+            "tags": ["context", "long-memory"],
+            "keywords": ["context", "memory"],
+            "screenshots": []
+          }
+          EOF
+          node scripts/check.mjs /tmp/billion-entry/billion-context.json
